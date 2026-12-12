@@ -274,6 +274,10 @@ void tic80_tanmatsu_main(void)
     const tic80* product = &studio_mem(platform.studio)->product;
 
     ESP_LOGI(TAG, "TIC-80 running, Fn+Esc to leave");
+#ifdef TIC80_AUTOTEST
+    extern void autotest_why_start(void);
+    autotest_why_start();
+#endif
 
     TickType_t next_frame = xTaskGetTickCount();
 
@@ -307,6 +311,10 @@ void tic80_tanmatsu_main(void)
         studio_tick(platform.studio, platform.input);
         studio_sound(platform.studio);
         PROFILE_LAP(spent_tick);
+#ifdef TIC80_AUTOTEST
+        extern void autotest_why_frame(const uint32_t* screen);
+        autotest_why_frame(product->screen);
+#endif
 
         if(platform.audio)
         {

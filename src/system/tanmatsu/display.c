@@ -66,6 +66,12 @@ static size_t stride = 0;
 static size_t panel_width = 0;
 static size_t panel_height = 0;
 static size_t scale = 1;
+// TIC-80 pixels left out on the left and on the right. On a panel where the
+// 240 pixel wide screen takes a bigger whole scale than the 256 pixels with
+// the border (the WHY2025's 720x720: 3x instead of 2x), the side border is
+// dropped and only the top and bottom border show.
+static size_t crop_x = 0;
+#define SRC_WIDTH (TIC80_FULLWIDTH - 2 * crop_x)
 
 // Size and position of the drawn area, in panel coordinates.
 static size_t blit_width = 0;
@@ -175,12 +181,23 @@ esp_err_t tanmatsu_display_init(void)
 
     // Rotating by a quarter turn swaps which TIC-80 axis has to fit which
     // panel axis.
-    size_t needed_width = transpose ? TIC80_FULLHEIGHT : TIC80_FULLWIDTH;
-    size_t needed_height = transpose ? TIC80_FULLWIDTH : TIC80_FULLHEIGHT;
+    for(int attempt = 0; attempt < 2; attempt++)
+    {
+        size_t try_crop = attempt ? TIC80_MARGIN_LEFT : 0;
+        size_t w = TIC80_FULLWIDTH - 2 * try_crop;
+        size_t nw = transpose ? TIC80_FULLHEIGHT : w;
+        size_t nh = transpose ? w : TIC80_FULLHEIGHT;
+        size_t sx = panel_width / nw, sy = panel_height / nh;
+        size_t s = sx < sy ? sx : sy;
+        if(attempt == 0 || s > scale)
+        {
+            scale = s;
+            crop_x = try_crop;
+        }
+    }
 
-    size_t scale_x = panel_width / needed_width;
-    size_t scale_y = panel_height / needed_height;
-    scale = scale_x < scale_y ? scale_x : scale_y;
+    size_t needed_width = transpose ? TIC80_FULLHEIGHT : SRC_WIDTH;
+    size_t needed_height = transpose ? SRC_WIDTH : TIC80_FULLHEIGHT;
     if(scale < 1)
     {
         ESP_LOGE(TAG, "Display %ux%u is smaller than TIC-80's %ux%u output", (unsigned)panel_width,
@@ -283,9 +300,9 @@ void tanmatsu_display_present(const uint32_t* screen)
                     .buffer = screen,
                     .pic_w = TIC80_FULLWIDTH,
                     .pic_h = TIC80_FULLHEIGHT,
-                    .block_w = TIC80_FULLWIDTH,
+                    .block_w = SRC_WIDTH,
                     .block_h = TIC80_FULLHEIGHT,
-                    .block_offset_x = 0,
+                    .block_offset_x = crop_x,
                     .block_offset_y = 0,
                     .srm_cm = PPA_SRM_COLOR_MODE_ARGB8888,
                 },
@@ -324,8 +341,8 @@ void tanmatsu_display_present(const uint32_t* screen)
 
     // outer walks whichever TIC-80 axis maps to panel rows, inner walks the
     // one that maps along a row.
-    const size_t outer_count = transpose ? TIC80_FULLWIDTH : TIC80_FULLHEIGHT;
-    const size_t inner_count = transpose ? TIC80_FULLHEIGHT : TIC80_FULLWIDTH;
+    const size_t outer_count = transpose ? SRC_WIDTH : TIC80_FULLHEIGHT;
+    const size_t inner_count = transpose ? TIC80_FULLHEIGHT : SRC_WIDTH;
 
     for(size_t outer = 0; outer < outer_count; outer++)
     {
@@ -334,8 +351,8 @@ void tanmatsu_display_present(const uint32_t* screen)
 
         for(size_t inner = 0; inner < inner_count; inner++)
         {
-            uint32_t pixel = transpose ? screen[inner * TIC80_FULLWIDTH + outer]
-                                       : screen[outer * TIC80_FULLWIDTH + inner];
+            uint32_t pixel = transpose ? screen[inner * TIC80_FULLWIDTH + outer + crop_x]
+                                       : screen[outer * TIC80_FULLWIDTH + inner + crop_x];
 
             uint16_t colour = to_rgb565(pixel);
             if(swap_bytes)

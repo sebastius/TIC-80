@@ -140,7 +140,9 @@ static void wifi_task(void* arg)
     // leaves its event group uncreated, and the first connect attempt then
     // asserts inside FreeRTOS.
     esp_err_t res = bsp_power_set_radio_state(BSP_POWER_RADIO_STATE_APPLICATION);
-    if(res != ESP_OK)
+    // ESP_ERR_NOT_SUPPORTED: a board whose radio is always powered (the
+    // WHY2025 badge), so there is nothing to switch and the radio is there.
+    if(res != ESP_OK && res != ESP_ERR_NOT_SUPPORTED)
     {
         ESP_LOGW(TAG, "Could not power the radio: %s", esp_err_to_name(res));
         wifi_settled = true;

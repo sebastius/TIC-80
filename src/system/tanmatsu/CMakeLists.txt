@@ -47,6 +47,12 @@ target_compile_definitions(${COMPONENT_LIB} PUBLIC ${TIC80_TANMATSU_DEFINITIONS}
 
 # -DTIC80_PROFILE=ON logs where each frame goes, every couple of seconds.
 option(TIC80_PROFILE "Log per-frame timings" OFF)
+# TIC80_AUTOTEST=1 in the environment builds in autotest_why.c, which types
+# into the console on its own, with the frame timings logged.
+if(DEFINED ENV{TIC80_AUTOTEST} AND "$ENV{TIC80_AUTOTEST}" STREQUAL "1")
+    target_sources(${COMPONENT_LIB} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/autotest_why.c)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE TIC80_AUTOTEST=1 TIC80_TANMATSU_PROFILE=1)
+endif()
 if(TIC80_PROFILE)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE TIC80_TANMATSU_PROFILE=1)
 endif()

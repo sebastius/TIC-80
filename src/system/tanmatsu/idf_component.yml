@@ -1,6 +1,8 @@
 dependencies:
   idf: ">=6.0.2"
-  badgeteam/badge-bsp: "=2.0.0"
+  badgeteam/badge-bsp:
+    version: "*"
+    override_path: "../../../../../components/badge-bsp"
   # WiFi lives on the ESP32-C6 and is reached over ESP-Hosted. wifi-manager
   # reads the networks the launcher already stored in NVS, so TIC-80 connects
   # to whatever the device is configured for without asking again.

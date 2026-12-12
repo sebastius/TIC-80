@@ -301,17 +301,19 @@ static void handle_navigation(const bsp_input_event_args_navigation_t* nav)
 
 static void clamp_pointer(void)
 {
-    if(pointer_x < 0)
+    // The side border may be cropped off the panel (display.c), so the pointer
+    // stays over the screen itself sideways.
+    if(pointer_x < TIC80_MARGIN_LEFT)
     {
-        pointer_x = 0;
+        pointer_x = TIC80_MARGIN_LEFT;
     }
     if(pointer_y < 0)
     {
         pointer_y = 0;
     }
-    if(pointer_x > TIC80_FULLWIDTH - 1)
+    if(pointer_x > TIC80_FULLWIDTH - TIC80_MARGIN_RIGHT - 1)
     {
-        pointer_x = TIC80_FULLWIDTH - 1;
+        pointer_x = TIC80_FULLWIDTH - TIC80_MARGIN_RIGHT - 1;
     }
     if(pointer_y > TIC80_FULLHEIGHT - 1)
     {
