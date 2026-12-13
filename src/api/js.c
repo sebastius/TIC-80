@@ -188,7 +188,7 @@ static void closeJavascript(tic_mem* tic)
 
 static JSValue throwError(JSContext* ctx, const char* message);
 
-static JSValue js_print(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_print(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -215,7 +215,7 @@ static JSValue js_print(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_NewInt32(ctx, size);
 }
 
-static JSValue js_cls(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_cls(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -229,7 +229,7 @@ static JSValue js_cls(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueCo
     return JS_UNDEFINED;
 }
 
-static JSValue js_pix(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_pix(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -255,7 +255,7 @@ static JSValue js_pix(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueCo
     return JS_UNDEFINED;
 }
 
-static JSValue js_line(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_line(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -276,7 +276,7 @@ static JSValue js_line(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_UNDEFINED;
 }
 
-static JSValue js_rect(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_rect(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -296,7 +296,7 @@ static JSValue js_rect(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_UNDEFINED;
 }
 
-static JSValue js_rectb(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_rectb(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -316,7 +316,7 @@ static JSValue js_rectb(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_UNDEFINED;
 }
 
-static JSValue js_rrect(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_rrect(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
     s32 x = getInteger2(ctx, argv[0], 0);
@@ -334,7 +334,7 @@ static JSValue js_rrect(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_UNDEFINED;
 }
 
-static JSValue js_rrectb(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_rrectb(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
     s32 x = getInteger2(ctx, argv[0], 0);
@@ -352,7 +352,7 @@ static JSValue js_rrectb(JSContext* ctx, JSValueConst this_val, s32 argc, JSValu
     return JS_UNDEFINED;
 }
 
-static JSValue js_spr(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_spr(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
     static u8 colors[TIC_PALETTE_SIZE];
@@ -398,7 +398,7 @@ static JSValue js_spr(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueCo
     return JS_UNDEFINED;
 }
 
-static JSValue js_btn(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_btn(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -410,7 +410,7 @@ static JSValue js_btn(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueCo
                : JS_NewBool(ctx, core->api.btn(tic, getInteger(ctx, argv[0]) & 0x1f));
 }
 
-static JSValue js_btnp(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_btnp(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -429,7 +429,7 @@ static JSValue js_btnp(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_NewBool(ctx, core->api.btnp(tic, index & 0x1f, hold, period));
 }
 
-static JSValue js_btnr(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_btnr(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -441,7 +441,7 @@ static JSValue js_btnr(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
                : JS_NewBool(ctx, core->api.btnr(tic, getInteger(ctx, argv[0]) & 0x1f));
 }
 
-static JSValue js_key(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_key(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -459,7 +459,7 @@ static JSValue js_key(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueCo
     return JS_NewBool(ctx, core->api.key(tic, key));
 }
 
-static JSValue js_keyr(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_keyr(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -484,7 +484,7 @@ static JSValue throwError(JSContext* ctx, const char* message)
     return JS_Throw(ctx, err);
 }
 
-static JSValue js_keyp(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_keyp(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -505,7 +505,7 @@ static JSValue js_keyp(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_NewBool(ctx, core->api.keyp(tic, key, hold, period));
 }
 
-static JSValue js_sfx(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_sfx(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
     tic_core* core = getCore(ctx);
@@ -623,7 +623,7 @@ static void remapCallback(void* data, s32 x, s32 y, RemapResult* result)
     JS_FreeValue(ctx, res);
 }
 
-static JSValue js_map(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_map(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
     s32 x = getInteger2(ctx, argv[0], 0);
@@ -672,7 +672,7 @@ static JSValue js_map(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueCo
     return JS_UNDEFINED;
 }
 
-static JSValue js_mget(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_mget(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -689,7 +689,7 @@ static JSValue js_mget(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_NewInt32(ctx, value);
 }
 
-static JSValue js_mset(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_mset(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -708,7 +708,7 @@ static JSValue js_mset(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_UNDEFINED;
 }
 
-static JSValue js_peek(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_peek(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -724,7 +724,7 @@ static JSValue js_peek(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_NewInt32(ctx, core->api.peek(tic, address, bits));
 }
 
-static JSValue js_poke(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_poke(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -742,7 +742,7 @@ static JSValue js_poke(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_UNDEFINED;
 }
 
-static JSValue js_peek1(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_peek1(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -754,7 +754,7 @@ static JSValue js_peek1(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_NewInt32(ctx, core->api.peek1(tic, address));
 }
 
-static JSValue js_poke1(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_poke1(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -768,7 +768,7 @@ static JSValue js_poke1(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_UNDEFINED;
 }
 
-static JSValue js_peek2(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_peek2(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -780,7 +780,7 @@ static JSValue js_peek2(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_NewInt32(ctx, core->api.peek2(tic, address));
 }
 
-static JSValue js_poke2(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_poke2(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -794,7 +794,7 @@ static JSValue js_poke2(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_UNDEFINED;
 }
 
-static JSValue js_peek4(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_peek4(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -806,7 +806,7 @@ static JSValue js_peek4(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_NewInt32(ctx, core->api.peek4(tic, address));
 }
 
-static JSValue js_poke4(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_poke4(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -820,7 +820,7 @@ static JSValue js_poke4(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_UNDEFINED;
 }
 
-static JSValue js_memcpy(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_memcpy(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -835,7 +835,7 @@ static JSValue js_memcpy(JSContext* ctx, JSValueConst this_val, s32 argc, JSValu
     return JS_UNDEFINED;
 }
 
-static JSValue js_memset(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_memset(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -851,7 +851,7 @@ static JSValue js_memset(JSContext* ctx, JSValueConst this_val, s32 argc, JSValu
     return JS_UNDEFINED;
 }
 
-static JSValue js_trace(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_trace(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -867,7 +867,7 @@ static JSValue js_trace(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_UNDEFINED;
 }
 
-static JSValue js_pmem(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_pmem(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -890,7 +890,7 @@ static JSValue js_pmem(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return throwError(ctx, "invalid persistent tic index");
 }
 
-static JSValue js_time(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_time(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)argv;
@@ -901,7 +901,7 @@ static JSValue js_time(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_NewFloat64(ctx, core->api.time(tic));
 }
 
-static JSValue js_tstamp(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_tstamp(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)argv;
@@ -912,7 +912,7 @@ static JSValue js_tstamp(JSContext* ctx, JSValueConst this_val, s32 argc, JSValu
     return JS_NewInt32(ctx, core->api.tstamp(tic));
 }
 
-static JSValue js_exit(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_exit(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)argv;
@@ -925,7 +925,7 @@ static JSValue js_exit(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_UNDEFINED;
 }
 
-static JSValue js_font(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_font(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -951,7 +951,7 @@ static JSValue js_font(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_NewInt32(ctx, size);
 }
 
-static JSValue js_mouse(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_mouse(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)argv;
@@ -975,7 +975,7 @@ static JSValue js_mouse(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return arr;
 }
 
-static JSValue js_circ(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_circ(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -995,7 +995,7 @@ static JSValue js_circ(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_UNDEFINED;
 }
 
-static JSValue js_circb(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_circb(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -1015,7 +1015,7 @@ static JSValue js_circb(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_UNDEFINED;
 }
 
-static JSValue js_elli(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_elli(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -1036,7 +1036,7 @@ static JSValue js_elli(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_UNDEFINED;
 }
 
-static JSValue js_ellib(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_ellib(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -1057,7 +1057,7 @@ static JSValue js_ellib(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_UNDEFINED;
 }
 
-static JSValue js_paint(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_paint(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -1077,7 +1077,7 @@ static JSValue js_paint(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_UNDEFINED;
 }
 
-static JSValue js_tri(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_tri(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -1099,7 +1099,7 @@ static JSValue js_tri(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueCo
     return JS_UNDEFINED;
 }
 
-static JSValue js_trib(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_trib(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -1123,7 +1123,7 @@ static JSValue js_trib(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
 
 #if defined(BUILD_DEPRECATED)
 
-static JSValue js_textri(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_textri(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1169,7 +1169,7 @@ static JSValue js_textri(JSContext* ctx, JSValueConst this_val, s32 argc, JSValu
 
 #endif
 
-static JSValue js_ttri(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_ttri(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
     float pt[12];
@@ -1229,7 +1229,7 @@ static JSValue js_ttri(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_UNDEFINED;
 }
 
-static JSValue js_clip(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_clip(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1246,7 +1246,7 @@ static JSValue js_clip(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_UNDEFINED;
 }
 
-static JSValue js_music(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_music(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1276,7 +1276,7 @@ static JSValue js_music(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_UNDEFINED;
 }
 
-static JSValue js_vbank(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_vbank(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1291,7 +1291,7 @@ static JSValue js_vbank(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_NewUint32(ctx, prev);
 }
 
-static JSValue js_sync(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_sync(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1310,7 +1310,7 @@ static JSValue js_sync(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_UNDEFINED;
 }
 
-static JSValue js_reset(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_reset(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)argv;
@@ -1322,7 +1322,7 @@ static JSValue js_reset(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_UNDEFINED;
 }
 
-static JSValue js_fget(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_fget(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1337,7 +1337,7 @@ static JSValue js_fget(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_NewBool(ctx, value);
 }
 
-static JSValue js_fset(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_fset(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)this_val;
 
@@ -1356,7 +1356,7 @@ static JSValue js_fset(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_UNDEFINED;
 }
 
-static JSValue js_vqt(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_vqt(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1367,7 +1367,7 @@ static JSValue js_vqt(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueCo
     return JS_NewFloat64(ctx, core->api.vqt(tic, bin));
 }
 
-static JSValue js_vqts(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_vqts(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1378,7 +1378,7 @@ static JSValue js_vqts(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_NewFloat64(ctx, core->api.vqts(tic, bin));
 }
 
-static JSValue js_vqtr(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_vqtr(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1389,7 +1389,7 @@ static JSValue js_vqtr(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_NewFloat64(ctx, core->api.vqtr(tic, bin));
 }
 
-static JSValue js_vqtrs(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_vqtrs(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1400,7 +1400,7 @@ static JSValue js_vqtrs(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_NewFloat64(ctx, core->api.vqtrs(tic, bin));
 }
 
-static JSValue js_vqtw(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_vqtw(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1411,7 +1411,7 @@ static JSValue js_vqtw(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_NewFloat64(ctx, core->api.vqtw(tic, bin));
 }
 
-static JSValue js_vqtsw(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_vqtsw(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1422,7 +1422,7 @@ static JSValue js_vqtsw(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_NewFloat64(ctx, core->api.vqtsw(tic, bin));
 }
 
-static JSValue js_vqtrw(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_vqtrw(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1433,7 +1433,7 @@ static JSValue js_vqtrw(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_NewFloat64(ctx, core->api.vqtrw(tic, bin));
 }
 
-static JSValue js_vqtrsw(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_vqtrsw(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1444,7 +1444,7 @@ static JSValue js_vqtrsw(JSContext* ctx, JSValueConst this_val, s32 argc, JSValu
     return JS_NewFloat64(ctx, core->api.vqtrsw(tic, bin));
 }
 
-static JSValue js_fft(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_fft(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1456,7 +1456,7 @@ static JSValue js_fft(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueCo
     return JS_NewFloat64(ctx, core->api.fft(tic, start_freq, end_freq));
 }
 
-static JSValue js_fftr(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_fftr(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1468,7 +1468,7 @@ static JSValue js_fftr(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueC
     return JS_NewFloat64(ctx, core->api.fftr(tic, start_freq, end_freq));
 }
 
-static JSValue js_fftrs(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_fftrs(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;
@@ -1480,7 +1480,7 @@ static JSValue js_fftrs(JSContext* ctx, JSValueConst this_val, s32 argc, JSValue
     return JS_NewFloat64(ctx, core->api.fftrs(tic, start_freq, end_freq));
 }
 
-static JSValue js_ffts(JSContext* ctx, JSValueConst this_val, s32 argc, JSValueConst* argv)
+static JSValue js_ffts(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv)
 {
     (void)argc;
     (void)this_val;

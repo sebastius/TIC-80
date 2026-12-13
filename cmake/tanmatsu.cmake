@@ -172,6 +172,7 @@ set(TIC80_TANMATSU_BACKEND_SRCS
     ${TIC80_BACKEND}/keymap.c
     ${TIC80_BACKEND}/usb_hid.c
     ${TIC80_BACKEND}/storage.c
+    ${TIC80_BACKEND}/lua_alloc.c
 )
 
 set(TIC80_TANMATSU_SRCS
@@ -211,7 +212,55 @@ set(TIC80_TANMATSU_DEFINITIONS
     LUA_32BITS
     PNG_ARM_NEON_OPT=0
     __TANMATSU__=1
+    # The app is built from snapshots but is what people play: surf shows the
+    # real catalogue at tic80.com, not the dev site (src/studio/system.h).
+    TIC_HOST_PRODUCTION
 )
+
+# The languages carts on tic80.com use most after Lua, so surf can run them:
+# Fennel and MoonScript compile to Lua and run on the Lua above (about 430 KB
+# together, mostly their compilers' Lua source). JavaScript is QuickJS-ng,
+# about 800 KB, which takes the app past the 3 MB app partition: off unless
+# asked for.
+option(TIC80_TANMATSU_FENNEL "Fennel carts" ON)
+option(TIC80_TANMATSU_MOON "MoonScript carts" ON)
+option(TIC80_TANMATSU_JS "JavaScript carts (QuickJS-ng)" OFF)
+
+if(TIC80_TANMATSU_FENNEL)
+    list(APPEND TIC80_TANMATSU_SRCS ${TIC80_SRC}/api/fennel.c)
+    list(APPEND TIC80_TANMATSU_INCLUDE_DIRS ${TIC80_VENDOR}/fennel)
+    list(APPEND TIC80_TANMATSU_DEFINITIONS TIC_BUILD_WITH_FENNEL)
+endif()
+
+if(TIC80_TANMATSU_MOON)
+    list(APPEND TIC80_TANMATSU_SRCS
+        ${TIC80_SRC}/api/moonscript.c
+        ${TIC80_SRC}/api/moonoutline.c
+        ${TIC80_VENDOR}/lpeg/lpcap.c
+        ${TIC80_VENDOR}/lpeg/lpcode.c
+        ${TIC80_VENDOR}/lpeg/lpprint.c
+        ${TIC80_VENDOR}/lpeg/lptree.c
+        ${TIC80_VENDOR}/lpeg/lpvm.c
+        ${TIC80_VENDOR}/lpeg/lpcset.c
+    )
+    list(APPEND TIC80_TANMATSU_INCLUDE_DIRS ${TIC80_VENDOR}/moonscript)
+    list(APPEND TIC80_TANMATSU_DEFINITIONS TIC_BUILD_WITH_MOON)
+endif()
+
+if(TIC80_TANMATSU_JS)
+    set(TIC80_TANMATSU_QUICKJS_SRCS
+        ${TIC80_VENDOR}/quickjs/quickjs.c
+        ${TIC80_VENDOR}/quickjs/libregexp.c
+        ${TIC80_VENDOR}/quickjs/libunicode.c
+        ${TIC80_VENDOR}/quickjs/dtoa.c
+    )
+    # Their compile flags are set where the component is registered
+    # (src/system/tanmatsu/CMakeLists.txt): ESP-IDF also reads this file in
+    # script mode, where set_source_files_properties is not allowed.
+    list(APPEND TIC80_TANMATSU_SRCS ${TIC80_SRC}/api/js.c ${TIC80_TANMATSU_QUICKJS_SRCS})
+    list(APPEND TIC80_TANMATSU_INCLUDE_DIRS ${TIC80_VENDOR}/quickjs)
+    list(APPEND TIC80_TANMATSU_DEFINITIONS TIC_BUILD_WITH_JS)
+endif()
 
 # TIC-80's own build generates version.h and runtime_versions.h. ESP-IDF drives
 # its own CMake and never runs the top level lists file, so the two headers are
@@ -221,8 +270,8 @@ function(tic80_tanmatsu_generate_headers OUTPUT_DIR)
 
     configure_file(${TIC80_ROOT}/version.h.in ${OUTPUT_DIR}/version.h @ONLY)
 
-    # Lua is the only runtime this port builds; the rest stay "unknown" so the
-    # console's VERSION output does not claim languages that are not there.
+    # Runtimes this port does not build stay "unknown", so the console's VERSION
+    # output does not claim languages that are not there.
     set(TIC_RT_LUA "unknown")
     set(TIC_RT_RUBY "unknown")
     set(TIC_RT_JS "unknown")

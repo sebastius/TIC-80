@@ -39,7 +39,9 @@
 // A dev snapshot talks to the dev site — it runs the same code from the
 // same branch, its data is disposable, and testing there cannot touch the
 // real catalogue. A release talks to production.
-#if TIC_VERSION_IS_RELEASE
+// TIC_HOST_PRODUCTION: a port whose builds are snapshots but reach people as
+// its release (the Tanmatsu and WHY2025 apps) talks to production too.
+#if TIC_VERSION_IS_RELEASE || defined(TIC_HOST_PRODUCTION)
 #define TIC_HOST "tic80.com"
 #else
 #define TIC_HOST "dev.tic80.com"

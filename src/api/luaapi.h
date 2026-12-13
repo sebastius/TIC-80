@@ -27,6 +27,14 @@
 #include <lua.h>
 #include <lauxlib.h>
 #include <lualib.h>
+
+#if defined(__TANMATSU__)
+// Lua allocates many small blocks, which ESP-IDF's malloc puts in internal RAM.
+// A big cart (or the Fennel compiler) used that up and the WiFi driver, which
+// needs it, then failed. The port's allocator keeps Lua in PSRAM.
+lua_State* tic_tanmatsu_lua_newstate(void);
+#define luaL_newstate tic_tanmatsu_lua_newstate
+#endif
 #include <ctype.h>
 
 void luaapi_init(tic_core* core);

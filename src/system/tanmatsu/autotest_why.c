@@ -2,7 +2,9 @@
 // the environment: types into the console through the BSP's input queue as if
 // someone pressed the keys, and the console's own output lands on the log.
 #include "bsp/input.h"
+#include "esp_heap_caps.h"
 #include "esp_log.h"
+#include <stdio.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
@@ -91,6 +93,42 @@ static void type(const char* s, int wait_ms)
     sc(BSP_INPUT_SCANCODE_ENTER, wait_ms);
 }
 
+#if defined(TIC80_AUTOTEST_SURF)
+// surf: list the site, open a folder, run a cart.
+static void autotest_task(void* arg)
+{
+    vTaskDelay(pdMS_TO_TICKS(9000));
+    ESP_LOGI("autotest", "surf");
+    type("surf", 20000);
+    shot("surf", 300);
+    sc(BSP_INPUT_SCANCODE_ESCAPED_GREY_DOWN, 600);
+    shot("down", 300);
+    ESP_LOGI("autotest", "open folder");
+    sc(BSP_INPUT_SCANCODE_ENTER, 15000);
+    shot("folder", 300);
+    for(int i = 0; i < 5; i++) sc(BSP_INPUT_SCANCODE_ESCAPED_GREY_DOWN, 600);
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    shot("cart", 300);
+    for(int n = 0; n < 6; n++)
+    {
+        static char name[8];
+        ESP_LOGI("autotest", "run cart %d", n);
+        sc(BSP_INPUT_SCANCODE_ENTER, 25000);
+        snprintf(name, sizeof name, "run%d", n);
+        shot(name, 300);
+        sc(BSP_INPUT_SCANCODE_ESC, 1500);
+        sc(BSP_INPUT_SCANCODE_ESCAPED_GREY_DOWN, 400);
+        sc(BSP_INPUT_SCANCODE_ESCAPED_GREY_DOWN, 400);
+        sc(BSP_INPUT_SCANCODE_ENTER, 4000);
+        snprintf(name, sizeof name, "list%d", n);
+        shot(name, 300);
+        ESP_LOGI("autotest", "heap internal %u psram %u", (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL), (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+        sc(BSP_INPUT_SCANCODE_ESCAPED_GREY_DOWN, 2000);
+    }
+    ESP_LOGI("autotest", "done");
+    vTaskDelete(NULL);
+}
+#else
 // The console's unsaved-changes check (the cart hash is cached, studio.c):
 // a fresh cart loads without a question, an edited one asks first.
 static void autotest_task(void* arg)
@@ -115,6 +153,7 @@ static void autotest_task(void* arg)
     ESP_LOGI("autotest", "done");
     vTaskDelete(NULL);
 }
+#endif
 
 void autotest_why_start(void)
 {
